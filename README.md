@@ -141,6 +141,6 @@ WHERE drops the cancelled bookings first. Then GROUP BY puts the rest into one g
 - Booking keeps the price from when it was made
 - Cancelled bookings stay in history but don't count as sales
 - Uses INNER JOIN, NOT EXISTS, WHERE, GROUP BY, HAVING, COUNT and SUM
-- Tested in PostgreSQL with sample data (5 users, 7 events, 15 bookings)
+- Tested in PostgreSQL with sample data
 
 ---
