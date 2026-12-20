@@ -20,3 +20,45 @@ FROM
   INNER JOIN events AS e ON e.id = bk.event_id
 ORDER BY
   bk.id ASC;
+
+
+-- Query 2
+-- Events with no booking history: events that have never received a booking.
+-- NOT EXISTS, so an event with only cancelled bookings still counts as booked.
+SELECT
+  e.id AS event_id,
+  e.title AS title,
+  e.category AS category
+FROM
+  events AS e
+WHERE
+  NOT EXISTS (
+    SELECT
+      1
+    FROM
+      bookings AS bk
+    WHERE
+      bk.event_id = e.id
+  )
+ORDER BY
+  e.id ASC;
+
+
+
+-- Query 3
+-- Available tech events: tech events with a free seat starting on or after 2027-02-01 09:00:00+06.
+-- WHERE and AND filter the rows, earliest start time first, ties broken by event ID.
+SELECT
+  e.id AS event_id,
+  e.title AS title,
+  e.available_seats AS available_seats,
+  e.price AS price
+FROM
+  events AS e
+WHERE
+  e.category = 'tech'
+  AND e.available_seats > 0
+  AND e.date >= TIMESTAMPTZ '2027-02-01 09:00:00+06'
+ORDER BY
+  e.date ASC,
+  e.id ASC;
