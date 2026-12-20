@@ -144,3 +144,16 @@ WHERE drops the cancelled bookings first. Then GROUP BY puts the rest into one g
 - Tested in PostgreSQL with sample data
 
 ---
+
+## Viva Video
+
+- Viva Video 1 · Primary Keys: [Watch on Google Drive](https://drive.google.com/file/d/1M_awwmfJJXSZtRts0iWOWTYJYwd1ESEO/view?usp=drivesdk)
+- Viva Video 2 · Foreign Keys: [Watch on Google Drive](https://drive.google.com/file/d/1SEaqzO3-rsZmE7lkcVCAQlgF6nCMITRU/view?usp=drivesdk)
+- Viva Video 3 · Filtering (WHERE vs HAVING): [Watch on Google Drive](https://drive.google.com/file/d/18atw8rdLKPXfDM9SB_r_fO_4CQm8ftXX/view?usp=drivesdk)
+- Viva Video 4 · Joins (INNER JOIN vs LEFT JOIN): [Watch on Google Drive](https://drive.google.com/file/d/1UnRVxvWOPYXQlRrdYeMSOobGcCIzq7GC/view?usp=drivesdk)
+
+---
+
+## Conclusion
+
+That's EventHive: three tables, a few rules to keep seats and prices correct, and four queries that cover joins, existence checks, filtering and grouping.
